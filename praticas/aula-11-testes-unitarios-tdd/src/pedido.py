@@ -28,18 +28,21 @@ def calcular_total(itens: list[dict]) -> float:
     return total
 
 
-# EXERCICIO:
-# Implemente com TDD a funcao descrita abaixo.
-#
-# def calcular_taxa_entrega(distancia_km, total_pedido):
-#     """Calcula a taxa de entrega.
-#
-#     Regras obrigatorias:
-#     - ate 3 km, a taxa e R$ 5;
-#     - acima de 3 km, acrescentar R$ 2 por quilometro excedente;
-#     - pedidos a partir de R$ 100 possuem entrega gratuita.
-#
-#     Desafio opcional:
-#     - distancia negativa deve gerar ValueError.
-#     """
-#     pass
+TAXA_BASE = 5
+KM_INCLUSOS = 3
+VALOR_KM_EXTRA = 2
+PEDIDO_ENTREGA_GRATIS = 100
+
+
+def calcular_taxa_entrega(distancia_km, total_pedido):
+    """Calcula a taxa de entrega."""
+    if total_pedido >= PEDIDO_ENTREGA_GRATIS:
+        return 0
+
+    taxa = TAXA_BASE
+
+    if distancia_km > KM_INCLUSOS:
+        km_excedente = distancia_km - KM_INCLUSOS
+        taxa = taxa + km_excedente * VALOR_KM_EXTRA
+
+    return taxa
